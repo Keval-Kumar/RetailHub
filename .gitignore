@@ -1,0 +1,63 @@
+
+# ==========================================
+# RetailHub - Root Git Ignore
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Frontend dependencies
+**/node_modules/
+**/.npm/
+
+# Build outputs
+**/dist/
+**/target/
+**/build/
+**/coverage/
+
+# Local application configuration
+**/application-local.properties
+**/application-prod.properties
+
+# Logs
+*.log
+logs/
+
+# Database backups and dumps
+*.backup
+*.dump
+*.bak
+*.sql.gz
+database-backups/
+backups/
+
+# Credentials and private keys
+**/*credentials*.json
+**/*client_secret*.json
+**/*service-account*.json
+*.pem
+*.key
+*.p12
+*.jks
+
+# IDE configuration
+.vscode/
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo

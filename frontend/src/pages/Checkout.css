@@ -1,0 +1,109 @@
+.checkout-page {
+  min-height: 100vh;
+  padding: 40px 16px;
+  background: #f3f7ef;
+}
+
+.checkout-card {
+  max-width: 680px;
+  margin: auto;
+  padding: 36px;
+  background: white;
+  border: 1px solid #dfe8dd;
+  border-radius: 16px;
+}
+
+.checkout-brand {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #123c2c;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.checkout-card h1,
+.checkout-card h2 {
+  color: #182d24;
+}
+
+.checkout-summary {
+  margin: 25px 0;
+  padding: 20px;
+  background: #f3f7ef;
+  border-radius: 10px;
+}
+
+.checkout-item,
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.checkout-total {
+  margin-top: 10px;
+  border-top: 1px solid #dfe8dd;
+  font-size: 18px;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkout-form label {
+  color: #182d24;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dfe8dd;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.checkout-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.checkout-form button {
+  margin-top: 12px;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #123c2c;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkout-form button:disabled {
+  opacity: 0.6;
+}
+
+.payment-information {
+  margin-top: 12px;
+  padding: 14px;
+  background: #f3f7ef;
+  border-radius: 8px;
+  color: #123c2c;
+}
+
+.checkout-error {
+  color: #c62828;
+}
+
+@media (max-width: 480px) {
+  .checkout-card {
+    padding: 22px;
+  }
+}

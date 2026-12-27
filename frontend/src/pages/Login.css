@@ -1,0 +1,126 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background: #f3f7ef;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  background: #ffffff;
+  border: 1px solid #dfe8dd;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(18, 60, 44, 0.08);
+}
+
+.login-brand {
+  display: inline-block;
+  margin-bottom: 32px;
+  color: #123c2c;
+  font-size: 26px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.login-card h1 {
+  margin: 0 0 8px;
+  color: #182d24;
+  font-size: 30px;
+}
+
+.login-subtitle {
+  margin: 0 0 28px;
+  color: #64736a;
+  line-height: 1.6;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-form label {
+  margin-top: 8px;
+  color: #182d24;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dfe8dd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+.login-form input:focus {
+  border-color: #123c2c;
+  box-shadow: 0 0 0 3px rgba(18, 60, 44, 0.1);
+}
+
+.login-form button {
+  margin-top: 16px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #123c2c;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-form button:hover {
+  background: #1b503b;
+}
+
+.login-register {
+  margin-top: 24px;
+  color: #64736a;
+  text-align: center;
+  font-size: 14px;
+}
+
+.login-register a,
+.login-home {
+  color: #123c2c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-home {
+  display: block;
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+}
+
+.login-error {
+  color: #c62828;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.login-success {
+  color: #187744;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.login-form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
