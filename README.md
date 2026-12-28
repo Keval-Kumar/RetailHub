@@ -162,3 +162,41 @@ Production deployment requires a hosted PostgreSQL database, a deployed Spring B
 Core customer shopping, authentication, cart, checkout, order management and administrator functionality have been implemented and tested locally.
 
 Production deployment and final release verification are separate steps.
+
+## Dockerization
+
+The RetailHub Spring Boot backend supports Docker using a multi-stage Docker build.
+
+### Requirements
+
+- Docker Desktop
+- Docker Engine running
+
+### Build Docker Image
+
+Run from the project root:
+
+```bash
+docker build -t retailhub-backend:1.0.0 ./backend/retailhub-backend
+```
+
+### Run Docker Container
+
+The backend listens on port 8080 inside the container.
+
+Map the container port to a host port and provide the required environment variables:
+
+- DB_URL
+- DB_USERNAME
+- DB_PASSWORD
+- JWT_SECRET
+- APP_CORS_ALLOWED_ORIGINS
+- PORT
+
+Do not include real credentials or secrets in the Docker image or Git repository.
+
+### Architecture
+
+React Frontend → Dockerized Spring Boot REST API → PostgreSQL Database
+
+The database runs separately from the backend container.
