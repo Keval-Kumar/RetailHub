@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7.2.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "22"
           cache: npm
@@ -49,6 +49,28 @@ jobs:
   backend-build:
     name: Backend - Maven Verification
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: retailhub_ci
+          POSTGRES_USER: retailhub_ci
+          POSTGRES_PASSWORD: retailhub_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U retailhub_ci -d retailhub_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DB_URL: jdbc:postgresql://localhost:5432/retailhub_ci
+      DB_USERNAME: retailhub_ci
+      DB_PASSWORD: retailhub_ci_password
+      JWT_SECRET: cmV0YWlsaHViLWNpLW9ubHktbm90LWZvci1wcm9kdWN0aW9uLXNlY3JldA==
+      DDL_AUTO: create-drop
 
     steps:
       - name: Checkout repository
