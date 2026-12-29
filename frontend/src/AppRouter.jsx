@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import RouteSEO from "./RouteSEO.jsx";
 
 import App from "./App.jsx";
 
@@ -58,56 +59,61 @@ function ProtectedRoute({ children, requiredRole }) {
 
 function AppRouter() {
   return (
-    <Routes>
-      {/* Public routes */}
-      <Route path="/" element={<App />} />
+    <>
+      {/* Update SEO metadata whenever the route changes. */}
+      <RouteSEO />
 
-      <Route path="/login" element={<Login />} />
+      <Routes>
+        {/* Public routes */}
+        <Route path="/" element={<App />} />
 
-      <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
 
-      {/* Customer routes */}
-      <Route
-        path="/checkout"
-        element={
-          <ProtectedRoute requiredRole="CUSTOMER">
-            <Checkout />
-          </ProtectedRoute>
-        }
-      />
+        <Route path="/register" element={<Register />} />
 
-      <Route
-        path="/orders"
-        element={
-          <ProtectedRoute requiredRole="CUSTOMER">
-            <MyOrders />
-          </ProtectedRoute>
-        }
-      />
+        {/* Customer routes */}
+        <Route
+          path="/checkout"
+          element={
+            <ProtectedRoute requiredRole="CUSTOMER">
+              <Checkout />
+            </ProtectedRoute>
+          }
+        />
 
-      {/* Administrator dashboard */}
-      <Route
-        path="/admin"
-        element={
-          <ProtectedRoute requiredRole="ADMIN">
-            <AdminDashboard />
-          </ProtectedRoute>
-        }
-      />
+        <Route
+          path="/orders"
+          element={
+            <ProtectedRoute requiredRole="CUSTOMER">
+              <MyOrders />
+            </ProtectedRoute>
+          }
+        />
 
-      {/* Administrator product management */}
-      <Route
-        path="/admin/products"
-        element={
-          <ProtectedRoute requiredRole="ADMIN">
-            <AdminProducts />
-          </ProtectedRoute>
-        }
-      />
+        {/* Administrator dashboard */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute requiredRole="ADMIN">
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
 
-      {/* Unknown routes */}
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        {/* Administrator product management */}
+        <Route
+          path="/admin/products"
+          element={
+            <ProtectedRoute requiredRole="ADMIN">
+              <AdminProducts />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Unknown routes */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 }
 
