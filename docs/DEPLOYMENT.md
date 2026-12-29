@@ -65,19 +65,61 @@ When changing the frontend domain, update the backend CORS environment variable 
 
 ## Automatic deployment workflow
 
-The Render services are connected to the GitHub repository and branch `main`.
+RetailHub uses GitHub Actions for Continuous Integration and Render for hosting and deployment.
 
-1. Make a code or documentation change locally.
-2. Run the relevant local checks.
-3. Review `git diff` and `git status`.
-4. Commit the change.
-5. Push to `origin main`.
-6. Render detects the commit and deploys the affected service.
-7. Wait for `Deploy succeeded` / `Live`.
-8. Test the deployed feature or endpoint.
+The GitHub Actions workflow is stored at:
 
-Frontend-only changes trigger the static-site build. Backend changes trigger the Docker build/deployment. Documentation-only changes do not require an application rebuild unless the hosting configuration is also changed.
+` .github/workflows/ci.yml `
 
+The pipeline runs on pushes to `main`, pull requests targeting `main`, and manual workflow execution.
+
+### CI checks
+
+Frontend:
+- Node.js 22 setup.
+- `npm ci`.
+- `npm run lint`.
+- `npm run build`.
+
+Backend:
+- Java 17 setup.
+- Temporary PostgreSQL service for CI.
+- Maven Wrapper verification.
+
+The CI database is isolated from the production Neon database.
+
+### Render deployment gating
+
+Both Render services are configured to deploy after CI checks pass.
+
+Release procedure:
+
+1. Make and review changes locally.
+2. Run relevant local checks.
+3. Stage and commit the changes.
+4. Push to `origin main`.
+5. Check the GitHub Actions workflow.
+6. Confirm all required CI jobs pass.
+7. Check the affected Render service deployment.
+8. Inspect build and runtime logs.
+9. Confirm the service is live.
+10. Verify the relevant functionality.
+
+Render may skip a service deployment when changes do not affect files within that service's configured root directory.
+
+Workflow-only changes do not require a new application deployment.
+
+### Rollback
+
+For a failed application release, inspect Render deployment history and select a previous successful deployment.
+
+Review the target commit before initiating rollback.
+
+After rollback, verify service availability and check whether Auto-Deploy needs to be re-enabled.
+
+A Render application rollback does not restore the Neon database.
+
+See `OPERATIONS-RUNBOOK.md` for incident response, monitoring and recovery instructions.
 ## Deployment verification
 
 Backend product API:

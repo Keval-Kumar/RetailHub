@@ -27,17 +27,17 @@ RetailHub is a full-stack e-commerce demonstration application for browsing reta
 
 ## Technology stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | React, JavaScript, Vite, CSS, React Router |
-| Backend | Java 17, Spring Boot 4.2.1 |
-| API | Spring Boot REST controllers, JSON, HTTP |
-| Security | Spring Security, JWT (HS256), BCrypt |
-| Persistence | Spring Data JPA, Hibernate |
-| Database | PostgreSQL 18 (hosted on Neon) |
-| Backend packaging | Maven Wrapper, Docker multi-stage build |
-| Frontend build | npm, Vite |
-| Hosting | Render (frontend static site and backend Docker web service) |
+| Layer             | Technology                                                   |
+| ----------------- | ------------------------------------------------------------ |
+| Frontend          | React, JavaScript, Vite, CSS, React Router                   |
+| Backend           | Java 17, Spring Boot 4.2.1                                   |
+| API               | Spring Boot REST controllers, JSON, HTTP                     |
+| Security          | Spring Security, JWT (HS256), BCrypt                         |
+| Persistence       | Spring Data JPA, Hibernate                                   |
+| Database          | PostgreSQL 18 (hosted on Neon)                               |
+| Backend packaging | Maven Wrapper, Docker multi-stage build                      |
+| Frontend build    | npm, Vite                                                    |
+| Hosting           | Render (frontend static site and backend Docker web service) |
 
 ## Architecture
 
@@ -109,18 +109,18 @@ Create a PostgreSQL database named `retailhub_db` and a database role with the r
 
 Open PowerShell in `backend/retailhub-backend` and configure:
 
-| Variable | Purpose | Example for local development |
-|---|---|---|
-| `DB_URL` | JDBC database URL | `jdbc:postgresql://localhost:5432/retailhub_db` |
-| `DB_USERNAME` | Database role | Your local PostgreSQL role |
-| `DB_PASSWORD` | Database password | Set privately in your environment |
-| `JWT_SECRET` | Base64-encoded HMAC signing key | Generate at least 32 random bytes, then Base64-encode them |
-| `JWT_EXPIRATION_MS` | Token lifetime in milliseconds | `3600000` (default) |
-| `DDL_AUTO` | Hibernate schema behaviour | `update` for a disposable local development database; use `validate` for the deployed database after schema preparation |
-| `APP_CORS_ALLOWED_ORIGINS` | Allowed frontend origins | `http://localhost:5173` |
-| `PORT` | HTTP listening port | `8080` locally; hosting platforms may supply their own value |
-| `SHOW_SQL` | Hibernate SQL logging | `false` |
-| `FORMAT_SQL` | SQL formatting | `false` |
+| Variable                   | Purpose                         | Example for local development                                                                                           |
+| -------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `DB_URL`                   | JDBC database URL               | `jdbc:postgresql://localhost:5432/retailhub_db`                                                                         |
+| `DB_USERNAME`              | Database role                   | Your local PostgreSQL role                                                                                              |
+| `DB_PASSWORD`              | Database password               | Set privately in your environment                                                                                       |
+| `JWT_SECRET`               | Base64-encoded HMAC signing key | Generate at least 32 random bytes, then Base64-encode them                                                              |
+| `JWT_EXPIRATION_MS`        | Token lifetime in milliseconds  | `3600000` (default)                                                                                                     |
+| `DDL_AUTO`                 | Hibernate schema behaviour      | `update` for a disposable local development database; use `validate` for the deployed database after schema preparation |
+| `APP_CORS_ALLOWED_ORIGINS` | Allowed frontend origins        | `http://localhost:5173`                                                                                                 |
+| `PORT`                     | HTTP listening port             | `8080` locally; hosting platforms may supply their own value                                                            |
+| `SHOW_SQL`                 | Hibernate SQL logging           | `false`                                                                                                                 |
+| `FORMAT_SQL`               | SQL formatting                  | `false`                                                                                                                 |
 
 The JWT secret must be valid Base64 and decode to at least 32 bytes. Never copy a production secret into source code or commit it to Git.
 
@@ -241,3 +241,25 @@ See [`docs/DATABASE-BACKUP.md`](docs/DATABASE-BACKUP.md). Keep backup files outs
 ## Project status
 
 The core customer and administrator workflows have been deployed and manually tested. The project is maintained as a demonstration and learning application; production-scale reliability, monitoring, high availability and a formal security assessment are outside the current scope.
+
+## Application Screenshots
+
+### Customer Storefront
+
+![RetailHub Homepage](docs/screenshots/01-homepage.png)
+
+### Product Catalogue
+
+![Product View](docs/screenshots/02-product-view.png)
+
+### Shopping Cart
+
+![Shopping Cart](docs/screenshots/03-shopping-cart.png)
+
+### Customer Orders
+
+![Customer Orders](docs/screenshots/04-customer-orders.png)
+
+### Administrator Dashboard
+
+![Admin Dashboard](docs/screenshots/05-admin-dashboard.png)
