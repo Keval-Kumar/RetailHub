@@ -1,137 +1,170 @@
-# RetailHub – E-Commerce Application
+# RetailHub — Full-Stack E-Commerce Application
 
-RetailHub is a full-stack e-commerce web application for browsing and purchasing retail products online. It includes customer authentication, shopping cart management, Cash on Delivery checkout, order tracking, and an administrator dashboard.
+RetailHub is a full-stack e-commerce demonstration application for browsing retail products, managing a shopping cart, placing Cash on Delivery (COD) orders, and administering products and customer orders.
+
+**Live application:** https://retailhub-frontend.onrender.com/
+**Backend service:** https://retailhub-backend-ox90.onrender.com
+**GitHub repository:** https://github.com/Keval-Kumar/RetailHub
+
+> RetailHub is a portfolio and learning project. Its current free hosting configuration is suitable for demonstrations, not a high-availability commercial store.
 
 ## Features
 
 ### Customer
 
-- Customer registration and login
-- Browse and search products
-- Browse product categories
-- Add, update and remove cart items
-- Persistent shopping cart
-- Cash on Delivery checkout
-- View order history and order status
+- Customer registration and login.
+- Browse and search active products and product categories.
+- Add products to a cart, update quantities, remove items, and clear the cart.
+- Cart data is persisted through the backend.
+- Place orders using Cash on Delivery.
+- View personal order history and individual order details.
 
 ### Administrator
 
-- Secure administrator login
-- Administrator dashboard
-- Add, edit and deactivate products
-- Manage product stock
-- View customer orders
-- Update order delivery status
+- Administrator authentication and role-protected administration APIs.
+- View products, create products, update product details and stock, and deactivate products.
+- View customer orders and update order delivery status.
 
-## Technology Stack
+## Technology stack
 
-| Layer    | Technology                   |
-| -------- | ---------------------------- |
-| Frontend | React, JavaScript, Vite, CSS |
-| Backend  | Java 17, Spring Boot         |
-| Security | Spring Security, JWT, BCrypt |
-| Database | PostgreSQL                   |
-| ORM      | Spring Data JPA, Hibernate   |
-| Build    | Maven Wrapper, npm           |
+| Layer | Technology |
+|---|---|
+| Frontend | React, JavaScript, Vite, CSS, React Router |
+| Backend | Java 17, Spring Boot 4.2.1 |
+| API | Spring Boot REST controllers, JSON, HTTP |
+| Security | Spring Security, JWT (HS256), BCrypt |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | PostgreSQL 18 (hosted on Neon) |
+| Backend packaging | Maven Wrapper, Docker multi-stage build |
+| Frontend build | npm, Vite |
+| Hosting | Render (frontend static site and backend Docker web service) |
 
-## Project Structure
+## Architecture
+
+```mermaid
+flowchart TB
+    Browser[Customer / Administrator Browser]
+    Frontend[React + Vite Frontend\nRender Static Site]
+    Backend[Spring Boot REST API\nDocker Web Service on Render]
+    Database[(Neon PostgreSQL)]
+
+    Browser -->|HTTPS| Frontend
+    Frontend -->|HTTPS REST / JSON\nBearer JWT for protected APIs| Backend
+    Backend -->|JDBC / Spring Data JPA| Database
+```
+
+A more detailed diagram is available in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Repository structure
 
 ```text
 RetailHub/
 ├── frontend/
 │   ├── public/
+│   │   ├── robots.txt
+│   │   ├── sitemap.xml
+│   │   └── google-site-verification HTML file
 │   ├── src/
 │   ├── package.json
-│   └── .gitignore
-│
+│   └── package-lock.json
 ├── backend/
 │   └── retailhub-backend/
-│       ├── src/
+│       ├── src/main/java/com/retailhub/
+│       │   ├── config/
+│       │   ├── controller/
+│       │   ├── dto/
+│       │   ├── entity/
+│       │   ├── repository/
+│       │   └── service/
+│       ├── Dockerfile
+│       ├── .dockerignore
 │       ├── pom.xml
-│       └── .gitignore
-│
-├── .gitignore
-└── README.md
+│       ├── mvnw
+│       └── mvnw.cmd
+├── docs/
+│   ├── API.md
+│   ├── ARCHITECTURE.md
+│   ├── DEPLOYMENT.md
+│   ├── DATABASE-BACKUP.md
+│   └── screenshots/
+├── README.md
+└── .gitignore
 ```
 
-## Prerequisites
+## Prerequisites for local development
 
-- Java 17
-- Node.js and npm
-- PostgreSQL
-- Git
+- Java 17.
+- Node.js and npm.
+- PostgreSQL 18, or access to a compatible PostgreSQL database.
+- Git.
+- Docker Desktop (only if running the backend as a container).
 
-## Database Setup
+## Run locally
 
-1. Create a PostgreSQL database named `retailhub_db`.
-2. Create a database user with appropriate permissions.
-3. Configure the database environment variables before starting the backend.
+### 1. Configure the database
 
-## Backend Setup
+Create a PostgreSQL database named `retailhub_db` and a database role with the required permissions. Configure the backend environment variables before starting Spring Boot.
 
-Open a terminal in `backend/retailhub-backend`.
+### 2. Start the backend
 
-Configure these environment variables:
+Open PowerShell in `backend/retailhub-backend` and configure:
 
-- `DB_URL`
-- `DB_USERNAME`
-- `DB_PASSWORD`
-- `JWT_SECRET`
+| Variable | Purpose | Example for local development |
+|---|---|---|
+| `DB_URL` | JDBC database URL | `jdbc:postgresql://localhost:5432/retailhub_db` |
+| `DB_USERNAME` | Database role | Your local PostgreSQL role |
+| `DB_PASSWORD` | Database password | Set privately in your environment |
+| `JWT_SECRET` | Base64-encoded HMAC signing key | Generate at least 32 random bytes, then Base64-encode them |
+| `JWT_EXPIRATION_MS` | Token lifetime in milliseconds | `3600000` (default) |
+| `DDL_AUTO` | Hibernate schema behaviour | `update` for a disposable local development database; use `validate` for the deployed database after schema preparation |
+| `APP_CORS_ALLOWED_ORIGINS` | Allowed frontend origins | `http://localhost:5173` |
+| `PORT` | HTTP listening port | `8080` locally; hosting platforms may supply their own value |
+| `SHOW_SQL` | Hibernate SQL logging | `false` |
+| `FORMAT_SQL` | SQL formatting | `false` |
 
-Optional configuration:
+The JWT secret must be valid Base64 and decode to at least 32 bytes. Never copy a production secret into source code or commit it to Git.
 
-- `JWT_EXPIRATION_MS`
-- `DDL_AUTO`
-- `APP_CORS_ALLOWED_ORIGINS`
-- `PORT`
-
-Run the backend:
+Start the backend:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-The default local backend address is:
+The default local backend address is `http://localhost:8080`.
 
-`http://localhost:8080`
+### 3. Start the frontend
 
-## Frontend Setup
+Open another terminal in `frontend`:
 
-Open another terminal in `frontend`.
-
-Install dependencies:
-
-```bash
-npm install
+```powershell
+npm ci
 ```
 
-Create a local `.env` file when needed:
+Create a local `.env` file if needed:
 
 ```env
 VITE_API_BASE_URL=http://localhost:8080/api
 ```
 
-Start the frontend:
+Start Vite:
 
-```bash
+```powershell
 npm run dev
 ```
 
-The default local frontend address is:
+The default local frontend address is `http://localhost:5173`.
 
-`http://localhost:5173`
-
-## Verification
+### 4. Validate the application
 
 Frontend lint:
 
-```bash
+```powershell
 npm run lint
 ```
 
 Frontend production build:
 
-```bash
+```powershell
 npm run build
 ```
 
@@ -141,62 +174,70 @@ Backend compilation:
 .\mvnw.cmd compile
 ```
 
-## Order and Payment
+## API documentation
 
-RetailHub currently supports Cash on Delivery. Online payment integration is not included.
+The API reference, including endpoint paths, required roles and request DTO fields, is in [`docs/API.md`](docs/API.md).
 
-## Security
+The production API base URL is:
 
-- Passwords are hashed using BCrypt.
-- API authentication uses JWT.
-- Administrator endpoints are role-protected.
-- Database and signing secrets must be provided through environment variables.
-- Never commit real credentials or `.env` files.
+```text
+https://retailhub-backend-ox90.onrender.com/api
+```
 
-## Deployment
+Protected requests use the bearer token returned by the authentication endpoints:
 
-Production deployment requires a hosted PostgreSQL database, a deployed Spring Boot backend and a deployed React frontend. Configure the production environment variables and frontend origin on the hosting providers.
+```http
+Authorization: Bearer <accessToken>
+```
 
-## Project Status
+## Docker
 
-Core customer shopping, authentication, cart, checkout, order management and administrator functionality have been implemented and tested locally.
+The backend uses a multi-stage Dockerfile: Maven builds the executable Spring Boot JAR, then a smaller Java 17 runtime image runs it as a non-root user.
 
-Production deployment and final release verification are separate steps.
+Build from the repository root:
 
-## Dockerization
-
-The RetailHub Spring Boot backend supports Docker using a multi-stage Docker build.
-
-### Requirements
-
-- Docker Desktop
-- Docker Engine running
-
-### Build Docker Image
-
-Run from the project root:
-
-```bash
+```powershell
 docker build -t retailhub-backend:1.0.0 ./backend/retailhub-backend
 ```
 
-### Run Docker Container
+The container listens on port `8080` by default. It requires the database and JWT environment variables at runtime; the database runs separately from the backend container.
 
-The backend listens on port 8080 inside the container.
+See [`backend/retailhub-backend/README.md`](backend/retailhub-backend/README.md) for more details.
 
-Map the container port to a host port and provide the required environment variables:
+## Deployment
 
-- DB_URL
-- DB_USERNAME
-- DB_PASSWORD
-- JWT_SECRET
-- APP_CORS_ALLOWED_ORIGINS
-- PORT
+The current deployment uses:
 
-Do not include real credentials or secrets in the Docker image or Git repository.
+- Render Static Site for the React frontend.
+- Render Docker Web Service for the Spring Boot backend.
+- Neon PostgreSQL for persistent relational data.
 
-### Architecture
+See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the deployment layout and environment-variable checklist.
 
-React Frontend → Dockerized Spring Boot REST API → PostgreSQL Database
+The free Render backend may spin down after inactivity and take time to start on the next request. This is a hosting-tier limitation, not an application feature.
 
-The database runs separately from the backend container.
+## Security notes
+
+- User passwords are encoded using BCrypt before storage.
+- API authentication uses signed JWT bearer tokens with HS256.
+- Administrator API paths require the `ADMIN` role.
+- Public product GET endpoints and registration/login are permitted without a token.
+- Database credentials and JWT signing keys are supplied through environment variables.
+- The frontend stores its access token in browser `sessionStorage` in the current implementation. This is a known security trade-off; a future hardening option is an appropriately configured `HttpOnly`, `Secure`, `SameSite` cookie design with CSRF protections.
+- CORS is configured from `APP_CORS_ALLOWED_ORIGINS`.
+
+## Search visibility
+
+The frontend includes a Google Search Console verification file, `robots.txt`, `sitemap.xml`, site metadata and route-specific metadata. The sitemap currently lists the homepage. Google Search Console ownership has been verified and the sitemap submitted. Sitemap submission and URL inspection do not guarantee that Google will index the page.
+
+## Payment scope
+
+RetailHub currently supports Cash on Delivery. Online payment gateway integration is not implemented.
+
+## Database backup and recovery
+
+See [`docs/DATABASE-BACKUP.md`](docs/DATABASE-BACKUP.md). Keep backup files outside the Git repository and test restores in a separate database or branch before relying on them for recovery.
+
+## Project status
+
+The core customer and administrator workflows have been deployed and manually tested. The project is maintained as a demonstration and learning application; production-scale reliability, monitoring, high availability and a formal security assessment are outside the current scope.
